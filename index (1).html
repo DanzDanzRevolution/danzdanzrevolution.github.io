@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Danz Danz Revolution</title>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f3f7fb; --surface:#ffffff; --grid:#e1ebf4; --ink:#16243a; --muted:#56677c; --line:#c9d6e3; --pen:#d4312a; --hi:#ffe04a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme: dark; --paper:#0e1826; --surface:#152237; --grid:#172539; --ink:#e7eef7; --muted:#97a9bf; --line:#2a3d57; --pen:#ff6a5c; --hi:#e6c43a; }
+}
+:root[data-theme="dark"]{ color-scheme: dark; --paper:#0e1826; --surface:#152237; --grid:#172539; --ink:#e7eef7; --muted:#97a9bf; --line:#2a3d57; --pen:#ff6a5c; --hi:#e6c43a; }
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100%; color:var(--ink);
+  font-family:"Nirmala UI","Segoe UI",system-ui,-apple-system,sans-serif;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 8px;font-weight:800}
+h1 span{display:inline-block;background:var(--hi);color:#16243a;transform:skewX(-10deg);padding:0 .25em}
+p.lede{color:var(--muted);margin:0 0 28px;font-size:1.1rem}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.game{display:flex;align-items:center;gap:14px;padding:20px;background:var(--surface);border:2px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.15rem;transition:transform .12s,border-color .12s}
+.game:hover,.game:focus-visible{border-color:var(--pen);transform:translateY(-2px)}
+.game .em{font-size:2rem}
+.game small{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:2px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.game{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span>Danz Danz</span> Revolution</h1>
+  <p class="lede">Pick a unit circle game. Beat the meteor. Beat your high score.</p>
+  <div class="games">
+    <a class="game" href="unit-circle.html"><span class="em">⭕</span><span>Unit Circle<small>Sine, cosine and tangent</small></span></a>
+    <a class="game" href="unit-circle-six.html"><span class="em">🔺</span><span>Unit Circle: All Six<small>All six trig functions</small></span></a>
+  </div>
+</div>
+</body>
+</html>
