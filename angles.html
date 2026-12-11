@@ -351,7 +351,7 @@ html,body{height:100%;overflow:hidden}
     <h2>Name the angle before the meteor hits.</h2>
     <div class="intro-row">
       <div class="intro-text">
-        <p>Each problem shows an angle in standard position. Pick its measure from seven answers drifting around the screen. Some questions are in degrees and some in radians, some angles go around more than once, and a few you’ll have to estimate. A round has 15 problems. You have 80 seconds per problem, the faster you answer, the more points you get, and a streak multiplies your score.</p>
+        <p>Each problem shows an angle in standard position. Pick its measure from seven answers drifting around the screen. Some questions are in degrees and some in radians, some angles go around more than once, and a few you’ll have to estimate. A round has 20 problems. You have 80 seconds per problem, the faster you answer, the more points you get, and a streak multiplies your score.</p>
         <p>Remember: start on the positive x-axis. Counterclockwise is positive, clockwise is negative, and every full turn adds 360° (2π).</p>
       </div>
       <figure class="demo-wrap">
@@ -469,7 +469,7 @@ html,body{height:100%;overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <script>
 (function(){
-  const ROUND = 15;
+  const ROUND = 20;
   const T = 80;
   const $ = id => document.getElementById(id);
 
@@ -575,7 +575,8 @@ html,body{height:100%;overflow:hidden}
     }
     let deg;
     do {
-      const spot = pick(SPOTS);
+      // the first 5 questions warm up in Quadrant I or on an axis
+      const spot = G.i < 5 ? G.warm[G.i] : pick(SPOTS);
       const sign = (G.i >= 7 && Math.random() < 0.4) ? -1 : 1;   // the first 7 questions are always positive
       // big: more than one full turn (between 2π and 4π); otherwise within one turn
       const turns = big ? 1 : 0;
@@ -905,7 +906,9 @@ html,body{height:100%;overflow:hidden}
     const radLeft = nRad - 1;                     // the radian estimate counts toward the radian half
     G.unitPlan = Array(ROUND).fill('deg'); rest.slice(0, radLeft).forEach(i => G.unitPlan[i] = 'rad');
     // at most three angles go past a full turn (positive or negative)
-    G.bigPlan = Array(ROUND).fill(false); shuffle(rest).slice(0, 3).forEach(i => G.bigPlan[i] = true);
+    G.bigPlan = Array(ROUND).fill(false); shuffle(rest.filter(i => i >= 5)).slice(0, 3).forEach(i => G.bigPlan[i] = true);
+    // warm-up: π/6, π/4 and π/3 plus two different axes, in a random order, no repeats
+    G.warm = shuffle([30,45,60].concat(shuffle([90,180,270,360]).slice(0,2)));
     G.prevBest = getBest();
     show('game');
     nextQuestion();
