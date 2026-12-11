@@ -897,11 +897,10 @@ html,body{height:100%;overflow:hidden}
     G = {i:0, score:0, streak:0, best:0, log:[]};
     // half the questions use radians and half degrees; 25% go past one full turn (up to 4π)
     const nRad = ROUND % 2 ? (Math.random() < 0.5 ? (ROUND+1)/2 : (ROUND-1)/2) : ROUND/2;
-    // estimate questions somewhere in the first 12: always one in radians, sometimes one in degrees too
+    // estimate questions come at the very end: always one in radians (last), sometimes one in degrees just before it
     G.estPlan = Array(ROUND).fill(false);
-    const estSpots = shuffle([...Array(ROUND - 3).keys()]);
-    G.estPlan[estSpots[0]] = 'rad';
-    if(Math.random() < 0.5) G.estPlan[estSpots[1]] = 'deg';
+    G.estPlan[ROUND - 1] = 'rad';
+    if(Math.random() < 0.5) G.estPlan[ROUND - 2] = 'deg';
     const rest = shuffle([...Array(ROUND).keys()].filter(i => !G.estPlan[i]));
     const radLeft = nRad - 1;                     // the radian estimate counts toward the radian half
     G.unitPlan = Array(ROUND).fill('deg'); rest.slice(0, radLeft).forEach(i => G.unitPlan[i] = 'rad');
